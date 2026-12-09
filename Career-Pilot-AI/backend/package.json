@@ -1,0 +1,35 @@
+{
+  "name": "career-pilot-ai-backend",
+  "version": "1.0.0",
+  "description": "Backend API for CareerPilot AI - Career and Interview Platform",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "diagnose:openai": "node scripts/diagnoseOpenAI.js"
+  },
+  "keywords": [
+    "career",
+    "ai",
+    "mern",
+    "backend",
+    "interview"
+  ],
+  "author": "Mohd Varish",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.9.3",
+    "multer": "^2.3.0",
+    "openai": "^7.15.0",
+    "pdf-parse": "^2.4.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
