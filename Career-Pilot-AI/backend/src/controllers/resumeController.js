@@ -58,18 +58,18 @@ const deleteCloudinaryResume = async (publicId) => {
 // Create Resume
 const createResume = async (req, res) => {
     try {
-        const { title } = req.body;
+        const { title } = req.body || {};
 
-        if (!title) {
+        if (typeof title !== "string" || !title.trim() || title.trim().length > 200) {
             return res.status(400).json({
                 success: false,
-                message: "Resume title is required"
+                message: "Resume title is required (up to 200 characters)"
             });
         }
 
         const resume = await Resume.create({
             user: req.user.userId,
-            title
+            title: title.trim()
         });
 
         res.status(201).json({

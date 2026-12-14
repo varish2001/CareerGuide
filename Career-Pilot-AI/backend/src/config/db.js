@@ -71,16 +71,21 @@ const classifyMongoError = (error) => {
 };
 
 const mongoDb = async () => {
-  const mongoUri = (process.env.MONGO_URI || "").trim();
+  const mongoUri = (process.env.MONGO_URI || process.env.MONGODB_URI || "").trim();
 
   if (!mongoUri) {
     throw new Error("MongoDB configuration error: MONGO_URI is missing");
   }
 
+  let parsedUri;
   try {
-    new URL(mongoUri);
+    parsedUri = new URL(mongoUri);
   } catch {
     throw new Error("MongoDB configuration error: invalid MONGO_URI format");
+  }
+
+  if (!["mongodb:", "mongodb+srv:"].includes(parsedUri.protocol)) {
+    throw new Error("MongoDB configuration error: MONGO_URI must use mongodb:// or mongodb+srv://");
   }
 
   try {

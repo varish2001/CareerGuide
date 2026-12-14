@@ -38,7 +38,9 @@ export const AuthProvider = ({ children }) => {
 
 	const login = async (credentials) => {
 		const response = await loginRequest(credentials)
-		setToken(response.token)
+		if (response?.token) {
+			setToken(response.token)
+		}
 		setUser(response.user)
 		return response
 	}
